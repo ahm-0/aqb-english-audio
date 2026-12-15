@@ -1,6 +1,8 @@
 # aqb-english-audio
 
-English pronunciation audio generated from the supplied `words.json`. The repository contains one MP3 for every input entry.
+English pronunciation audio for the 2,952 vocabulary entries in `index.json`.
+The repository contains one MP3 for every entry, using the exact filenames
+from `index.json` (unchanged from the previous version).
 
 ## Layout
 
@@ -10,14 +12,31 @@ English pronunciation audio generated from the supplied `words.json`. The reposi
 
 ## Naming rule
 
-Filenames are lowercase. Apostrophes and periods are removed. Spaces become underscores. Hyphens are kept. The published filenames are not renamed, skipped, merged, reordered, or supplemented.
+Filenames are lowercase. Apostrophes and periods are removed. Spaces become
+underscores. Hyphens are kept. The published filenames are not renamed,
+skipped, merged, reordered, or supplemented. Spoken text is reconstructed
+from the filename (underscores become spaces), with contractions and
+abbreviations restored where the filename drops them (e.g. `cant.mp3` is
+spoken as "can't", `cv.mp3` as "C V", `etc.mp3` as "etcetera",
+`oclock.mp3` as "o'clock").
 
 ## Audio settings
 
-All files use one US-English voice, Piper `en_US-hifi_tts_92-medium` (Cori Samuel, reader 92), with a consistent 0.9x-style slower rate, mono MP3 encoding at 48 kbps, loudness normalization, and trimmed silence. The spoken content is exactly the corresponding `text` value from `words.json`.
+All files use one US-English voice, Piper `en_US-amy-medium`, synthesized at
+length-scale 1.2 (slower than the voice's default rate, for clear
+educational listening), with silence trimmed and a small pad kept at both
+ends, loudness normalization to -16 LUFS (true peak -1.5 dB), and mono MP3
+encoding at 64 kbps, 22,050 Hz.
 
 ## Licensing
 
-The Piper engine is GPL-3.0-or-later. The selected voice model is trained from the Hi-Fi Multi-Speaker English TTS Dataset, licensed CC BY 4.0 by NVIDIA Corporation. The generated audio is published with attribution to the dataset and voice source. See the model card: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/hifi_tts_92/medium and the dataset license: https://creativecommons.org/licenses/by/4.0/.
-
-Generated audio is provided for public redistribution under the applicable rights and attribution requirements of the engine and voice/data sources.
+The Piper engine is GPL-3.0-or-later. The `en_US-amy-medium` voice comes
+from the Mimic 3 Voices project by MycroftAI; its model card in
+rhasspy/piper-voices lists the dataset license as CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). The generated audio is
+published with attribution to the Mimic 3 Voices / MycroftAI dataset and
+the Piper project, under the applicable rights and attribution requirements
+of the engine and voice/data sources. Note: Piper's commercial-use
+documentation does not list the amy voice among voices whose entire
+training chain is documented as permitting commercial use, so check the
+current model card before commercial redistribution.
