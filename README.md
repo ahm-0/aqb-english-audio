@@ -7,7 +7,7 @@ from `index.json` (unchanged from the previous version).
 ## Layout
 
 - `audio/<file>` — flat audio files, using the exact `file` names from the input.
-- `index.json` — sorted array containing only the 2,952 filenames.
+- `index.json` — sorted array containing only the 3,422 filenames.
 - `report.json` — generation, media validation, and speech-to-text verification results.
 
 ## Naming rule
